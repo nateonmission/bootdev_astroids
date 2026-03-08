@@ -14,7 +14,8 @@ from shot import Shot
 class Player(CircleShape):
     def __init__(self, x:int, y:int):
         self.cooldown = 0
-        super().__init__(x, y, PLAYER_RADIUS)
+        self.color = pygame.Color("green")
+        super().__init__(x, y, PLAYER_RADIUS, self.color)
         self.rotation = 0
 
     # in the Player class
@@ -45,8 +46,6 @@ class Player(CircleShape):
             if self.cooldown <= 0:
                 self.shoot()
                 self.cooldown = PLAYER_SHOOT_COOLDOWN_SECONDS
-            else:
-                print("Cool it!")
 
 
     def move(self, dt):
